@@ -1,0 +1,73 @@
+/* ===== 1. Reset ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+img,picture{display:block;max-width:100%;height:auto}
+ul{list-style:none}
+
+/* ===== 2. Base style (colours, fonts, spacing) ===== */
+:root{
+  --ink:#2b2118;--bg:#faf6f0;--card:#ffffff;--brand:#8a4b22;--brand-dark:#5e300f;--wheat:#e3b25c;--line:#e4d9c9;
+  --space:1rem;--radius:.5rem;
+}
+html{font-size:100%}
+body{font-family:"Segoe UI",Arial,sans-serif;font-size:1rem;line-height:1.6;color:var(--ink);background:var(--bg)}
+
+/* ===== 3. Typography (scale of 1.25) ===== */
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.2;letter-spacing:.01em;margin-bottom:.75rem}
+h1{font-size:2.44rem}
+h2{font-size:1.95rem}
+h3{font-size:1.25rem}
+p{margin-bottom:1rem;max-width:65ch}
+label{font-weight:600}
+
+/* ===== 4. Layout (Flexbox for header/footer, Grid for content) ===== */
+.site-header{background:var(--brand-dark);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding:1rem 5%}
+.logo{font-family:Georgia,serif;font-size:1.5rem;color:#fff;text-decoration:none}
+.nav{display:flex;gap:1.5rem}
+main{width:90%;max-width:70rem;margin:0 auto;padding:2rem 0}
+section{margin-bottom:3rem}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.about{display:grid;grid-template-columns:2fr 1fr;gap:2rem}
+.contact-layout{display:grid;grid-template-areas:"form details";grid-template-columns:2fr 1fr;gap:2rem}
+.contact-layout form{grid-area:form}
+.contact-layout aside{grid-area:details}
+.site-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;background:var(--brand-dark);color:#fff;padding:1.5rem 5%}
+
+/* ===== 5. Visual styles + interactive states ===== */
+.nav a,.site-footer a{color:#fff;text-decoration:none;padding:.25rem .5rem;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus{border-bottom-color:var(--wheat)}
+.nav a:active{color:var(--wheat)}
+.nav a.current{border-bottom-color:var(--wheat)}
+a{color:var(--brand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:0 2px 6px rgba(0,0,0,.08);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 16px rgba(0,0,0,.15)}
+.card img{width:100%;border-radius:var(--radius);margin-bottom:1rem}
+.price{font-weight:700;color:var(--brand)}
+.hero img{border-radius:var(--radius);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.btn,button{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:var(--radius);padding:.75rem 1.5rem;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover,button:hover{background:var(--brand-dark)}
+.btn:focus,button:focus,input:focus,select:focus,textarea:focus{outline:3px solid var(--wheat);outline-offset:2px}
+.btn:active,button:active{transform:scale(.97)}
+form{display:grid;gap:1rem}
+label{display:grid;gap:.25rem}
+input,select,textarea{font:inherit;padding:.6rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);width:100%}
+input:invalid:not(:placeholder-shown){border-color:#b3261e}
+aside{background:var(--card);border-left:5px solid var(--wheat);padding:1rem;border-radius:var(--radius)}
+
+/* ===== 6. Responsive design (breakpoints: tablet 62em, mobile 40em) ===== */
+@media (max-width:62em){      /* tablet, about 992px and below */
+  h1{font-size:2.05rem}
+  h2{font-size:1.6rem}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr}
+}
+@media (max-width:40em){      /* mobile, about 640px and below */
+  h1{font-size:1.75rem}
+  h2{font-size:1.4rem}
+  .site-header{flex-direction:column;align-items:flex-start}
+  .nav{flex-direction:column;gap:.5rem;width:100%}
+  .nav a{display:block;padding:.6rem 0}
+  .hero,.cards,.contact-layout{grid-template-columns:1fr}
+  .contact-layout{grid-template-areas:"form" "details"}
+  .site-footer{flex-direction:column}
+}
