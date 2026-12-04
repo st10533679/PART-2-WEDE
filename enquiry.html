@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enquiry | Rofunwa The Baker</title>
+<meta name="description" content="Enquire about our products, volunteering or sponsorship.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="site-header">
+<a class="logo" href="index.html">Rofunwa The Baker</a>
+<nav class="nav" aria-label="Main">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="products.html">Products</a>
+<a href="enquiry.html" class="current">Enquiry</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+<main>
+<h1>Make an enquiry</h1>
+<p>Tell us what you need and we will respond with a price or availability.</p>
+<form action="#" method="post">
+<label for="name">Full name<input id="name" name="name" type="text" required minlength="2" maxlength="50"></label>
+<label for="email">Email<input id="email" name="email" type="email" required></label>
+<label for="phone">Phone<input id="phone" name="phone" type="tel" required pattern="(\+27|0)[0-9 ]{9,12}" placeholder="082 123 4567"></label>
+<label for="type">Enquiry type<select id="type" name="type" required><option value="">Choose one</option><option>Bread</option><option>Pastry</option><option>Cakes</option><option>Volunteer</option><option>Sponsor</option></select></label>
+<label for="date">Date needed<input id="date" name="date" type="date" required></label>
+<label for="details">Details<textarea id="details" name="details" rows="4" required minlength="10" maxlength="500"></textarea></label>
+<button type="submit">Send enquiry</button>
+</form>
+</main>
+<footer class="site-footer">
+<p>&copy; 2026 Rofunwa The Baker</p>
+<p><a href="contact.html">Contact us</a></p>
+</footer>
+</body>
+</html>
